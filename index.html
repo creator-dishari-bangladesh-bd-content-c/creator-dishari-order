@@ -147,6 +147,9 @@
         text-align:center; color:var(--gold); font-weight:700;
         font-size:clamp(23px,6vw,28px); line-height:1.5; margin:30px 0 10px;
       }
+      .title-rule{
+        width:140px; height:4px; background:#2563EB; border-radius:2px; margin:0 auto 16px;
+      }
 
       /* ---------- Method cards ---------- */
       .method{ padding:0 0 22px; }
@@ -167,7 +170,6 @@
         border:1px solid var(--line); line-height:0;
       }
       .method .cover img{ width:100%; height:auto; display:block; }
-      .method .cover-cap{ text-align:center; color:var(--faint); font-size:13.5px; margin:10px 0 0; }
       .method-gold{ border-top:3px solid var(--gold); }
       .method-gold .m-num{ background:rgba(212,175,55,.16); border:1px solid rgba(212,175,55,.55); color:var(--gold-soft); }
       .method-gold .m-name{ color:var(--gold-soft); }
@@ -304,12 +306,15 @@
       .link-card input[type="text"]:focus,
       .link-card input[type="tel"]:focus,
       .link-card input[type="url"]:focus{ border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,229,255,.18); }
+      .link-card input.field-error,
+      .link-card input.field-error:focus{ border-color:#f87171; box-shadow:0 0 0 3px rgba(248,113,113,.18); }
       .link-card input[type="text"]::placeholder,
       .link-card input[type="tel"]::placeholder,
       .link-card input[type="url"]::placeholder{ color:var(--faint); }
       .link-warn{ color:#f87171; font-weight:700; font-size:16.5px; margin:10px 0 0; }
       .phone-ok{ color:#4ade80; font-weight:700; font-size:16.5px; margin:10px 0 0; }
-      .usa-note{ color:#f87171; font-weight:700; font-size:15.5px; margin:10px 0 0; line-height:1.7; }
+      .phone-help{ color:var(--gold-soft); font-weight:700; font-size:15.5px; margin:10px 0 0; }
+      .usa-note{ color:#f87171; font-weight:700; font-size:15.5px; margin:0 0 10px; line-height:1.7; }
       .card > .pay:first-child{ margin-top:0; }
 
       /* ---------- Halal note ---------- */
@@ -369,10 +374,11 @@
       </div>
 
       <h2 class="sec-title">প্রধান মেথডগুলো</h2>
+      <div class="title-rule"></div>
 
-      <p class="symbol-note">প্রধান মেথডগুলোর Cover সিম্বল নিচে দেখানো হলো, কিন্তু সম্পূর্ণ সেটআপ আমরা করে দেবো।</p>
+      <p class="symbol-note">প্রধান মেথডগুলোর Cover সিম্বল নিচে দেখানো হলো।</p>
 
-      <p class="just-symbol">এটা শুধু সিম্বল — পুরো মেথডটা আমরা সেটআপ করে দেবো।</p>
+      <p class="just-symbol">এটা শুধু সিম্বল — পুরো মেথডটা আমাদের সংরক্ষণে আছে, আপনাকে আমরা সেটআপ করে দেবো।</p>
 
       <!-- প্রথম মেথড: Brain & Governor -->
       <section class="card method method-gold" aria-label="প্রথম মেথড — Brain and Governor">
@@ -382,10 +388,9 @@
         </div>
         <div class="m-flex">
           <div class="m-side">
-            <a class="cover" href="assets/cover-brain-governor.png" target="_blank" rel="noopener">
+            <div class="cover">
               <img src="assets/symbol-brain-governor.png" alt="Brain and Governor — মেথড সিম্বল" loading="lazy" />
-            </a>
-            <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন।</p>
+            </div>
           </div>
           <div class="m-body">
             <p>এটা পুরো কাজের মাথা বা মস্তিষ্ক হিসেবে কাজ করবে। আপনার YouTube বা Facebook চ্যানেলের জন্য A to Z আপনি কী চান, দর্শক কী দেখতে চায় — আগে এটা বুঝবে, তারপর ঠিক করবে, কোন কাজ কোন মেথড করবে, সব কাজ ঠিকভাবে চলছে কিনা । AI অনেক সময় উল্টাপাল্টা কাজ করে — সেই উল্টাপাল্টা কাজকে কন্ট্রোলে নিয়ে আসার জন্যই Brain &amp; Governor।</p>
@@ -401,10 +406,9 @@
         </div>
         <div class="m-flex">
           <div class="m-side">
-            <a class="cover" href="assets/cover-content-intelligence.png" target="_blank" rel="noopener">
+            <div class="cover">
               <img src="assets/symbol-content-intelligence.png" alt="Content Intelligence — মেথড সিম্বল" loading="lazy" />
-            </a>
-            <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন।</p>
+            </div>
           </div>
           <div class="m-body">
             <p>আর এটাই সবচেয়ে গুরুত্বপূর্ণ। মনিটাইজেশন রিজেক্ট হওয়ার যত কারণ আছে — Reused Content, Inauthentic Content, Mass-produced-সহ আরও যা যা আছে — এই সবগুলোকে এটা আটকে দেয়। এটা ঠিক করে — কী বানাবেন, কেন বানাবেন, দর্শক তাতে নতুন কী পাবে। যদি কোনো Idea-তে অন্যের মতো হওয়ার বা নিয়ম ভাঙার ঝুঁকি থাকে, ভিডিও বানানোর আগেই এটা ধরে ফেলবে। ঠিক করবে। তারপর আবার যাচাই করবে, আর সংশোধিত পথে, অরিজিনালিটি মেইনটেইন করে সম্পূর্ণ কনটেন্ট ক্রিয়েশনটাকে পরিচালিত করে। আর অরিজিনালিটি মেইনটেইন হলে শুধু মনিটাইজেশনই নিরাপদ থাকে না — কনটেন্ট হয় সবার থেকে আলাদা, দর্শক পায় নতুন কিছু এবং ইউটিউব-ফেসবুক পায় অরিজিনাল ও অথেনটিক ভ্যালু । তখন ইনশাআল্লাহ ভিউও স্বাভাবিকের তুলনায় বাড়তে থাকে।</p>
@@ -420,10 +424,9 @@
         </div>
         <div class="m-flex">
           <div class="m-side">
-            <a class="cover" href="assets/cover-visual-execution.png" target="_blank" rel="noopener">
+            <div class="cover">
               <img src="assets/symbol-visual-execution.png" alt="Visual Execution Intelligence — মেথড সিম্বল" loading="lazy" />
-            </a>
-            <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন।</p>
+            </div>
           </div>
           <div class="m-body">
             <p>এটা নিজে Prompt লেখে না। এটা শুধু পথ দেখিয়ে দেয়, যাতে অন্যের প্রম্পট ঢুকে না পড়ে আর Characters অনাকাঙ্ক্ষিত আচরণ না করে। ভিডিওটা দেখতে কেমন হবে — মানুষ, জায়গা, ক্যামেরা, আলো, এক দৃশ্যের সাথে আরেক দৃশ্যের মিল — এই সবের নিয়ম ঠিক করে.</p>
@@ -474,12 +477,13 @@
           <input type="tel" inputmode="tel" id="custPhone" placeholder="আপনার সচল ফোন নম্বর লিখুন" autocomplete="tel" />
           <p class="link-warn" id="phoneWarn" hidden>ফোন নম্বর দেওয়া হয়নি।</p>
           <p class="phone-ok" id="phoneOk" hidden>✓ সঠিক নম্বর</p>
+          <p class="phone-help" id="phoneHelp" hidden>বারবার ভুল হলে নিচের WhatsApp-এ যোগাযোগ করুন।</p>
         </div>
         <div class="field">
           <label for="chLink">আপনার চ্যানেলের লিঙ্ক <span class="must-inline">অবশ্যই লাগবে</span></label>
+          <p class="usa-note">USA কনটেন্ট হলে USA IP দিয়ে চেক করা হবে।</p>
           <input type="url" inputmode="url" id="chLink" placeholder="আপনার চ্যানেলের লিঙ্ক এখানে কপি করে পেস্ট করে দিন" autocomplete="off" />
           <p class="link-warn" id="linkWarn" hidden>চ্যানেল লিঙ্ক দেওয়া হয়নি।</p>
-          <p class="usa-note">USA কনটেন্ট হলে USA IP দিয়ে চেক করা হবে।</p>
         </div>
       </div>
 
@@ -536,8 +540,10 @@
         var nameWarn = document.getElementById("nameWarn");
         var phoneWarn = document.getElementById("phoneWarn");
         var phoneOk = document.getElementById("phoneOk");
+        var phoneHelp = document.getElementById("phoneHelp");
         var linkWarn = document.getElementById("linkWarn");
         var btn = document.getElementById("waBtn");
+        var phoneFailCount = 0;
         function validPhone(raw){
           var p = raw.replace(/[\s\-()]/g, "");
           if(p.indexOf("00") === 0){ p = "+" + p.slice(2); }
@@ -547,33 +553,71 @@
           if(/^\+[1-9]\d{7,14}$/.test(p)){ return true; }
           return false;
         }
+        function validLink(raw){
+          var v = raw.trim();
+          if(/\s/.test(v)){ return false; }
+          var u = v.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+          return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(u);
+        }
         function checkPhone(showErr){
           var v = phoneInput.value.trim();
-          if(!v){ phoneWarn.hidden = true; phoneOk.hidden = true; return false; }
-          if(validPhone(v)){ phoneWarn.hidden = true; phoneOk.hidden = false; return true; }
+          if(!v){ phoneWarn.hidden = true; phoneOk.hidden = true; phoneInput.classList.remove("field-error"); return false; }
+          if(validPhone(v)){ phoneWarn.hidden = true; phoneOk.hidden = false; phoneInput.classList.remove("field-error"); return true; }
           phoneOk.hidden = true;
-          if(showErr){ phoneWarn.textContent = "সঠিক ফোন নম্বর দিন।"; phoneWarn.hidden = false; }
-          else { phoneWarn.hidden = true; }
+          if(showErr){ phoneWarn.textContent = "সঠিক ফোন নম্বর দিন।"; phoneWarn.hidden = false; phoneInput.classList.add("field-error"); }
           return false;
         }
-        nameInput.addEventListener("input", function(){ nameWarn.hidden = true; });
-        phoneInput.addEventListener("input", function(){ checkPhone(false); });
+        function checkLink(showErr){
+          var v = linkInput.value.trim();
+          if(!v){ linkWarn.hidden = true; linkInput.classList.remove("field-error"); return false; }
+          if(validLink(v)){ linkWarn.hidden = true; linkInput.classList.remove("field-error"); return true; }
+          if(showErr){ linkWarn.textContent = "লিঙ্ক পুরো ঠিক হয়নি।"; linkWarn.hidden = false; linkInput.classList.add("field-error"); }
+          return false;
+        }
+        nameInput.addEventListener("input", function(){
+          if(nameInput.value.trim()){ nameWarn.hidden = true; nameInput.classList.remove("field-error"); }
+        });
+        phoneInput.addEventListener("input", function(){
+          if(checkPhone(false)){ phoneFailCount = 0; phoneHelp.hidden = true; }
+        });
         phoneInput.addEventListener("blur", function(){ checkPhone(true); });
-        linkInput.addEventListener("input", function(){ linkWarn.hidden = true; });
+        linkInput.addEventListener("input", function(){ checkLink(false); });
+        linkInput.addEventListener("blur", function(){ checkLink(true); });
         btn.addEventListener("click", function(e){
           var name = nameInput.value.trim();
           var phone = phoneInput.value.trim();
           var link = linkInput.value.trim();
           var ok = true;
-          if(!name){ nameWarn.hidden = false; ok = false; }
-          if(!phone){ phoneWarn.textContent = "ফোন নম্বর দেওয়া হয়নি।"; phoneWarn.hidden = false; phoneOk.hidden = true; ok = false; }
-          else if(!checkPhone(true)){ ok = false; }
-          if(!link){ linkWarn.hidden = false; ok = false; }
+          var firstBad = null;
+          if(!name){
+            nameWarn.hidden = false; nameInput.classList.add("field-error");
+            ok = false; firstBad = nameInput;
+          } else {
+            nameWarn.hidden = true; nameInput.classList.remove("field-error");
+          }
+          if(!phone){
+            phoneWarn.textContent = "ফোন নম্বর দেওয়া হয়নি।"; phoneWarn.hidden = false; phoneOk.hidden = true;
+            phoneInput.classList.add("field-error");
+            ok = false; if(!firstBad){ firstBad = phoneInput; }
+          } else if(!checkPhone(true)){
+            ok = false; if(!firstBad){ firstBad = phoneInput; }
+            phoneFailCount++;
+            if(phoneFailCount >= 3){ phoneHelp.hidden = false; }
+          } else {
+            phoneFailCount = 0; phoneHelp.hidden = true;
+          }
+          if(!link){
+            linkWarn.textContent = "চ্যানেল লিঙ্ক দেওয়া হয়নি।"; linkWarn.hidden = false;
+            linkInput.classList.add("field-error");
+            ok = false; if(!firstBad){ firstBad = linkInput; }
+          } else if(!checkLink(true)){
+            ok = false; if(!firstBad){ firstBad = linkInput; }
+          } else {
+            linkWarn.hidden = true; linkInput.classList.remove("field-error");
+          }
           if(!ok){
             e.preventDefault();
-            if(!name){ nameInput.focus(); }
-            else if(!phone){ phoneInput.focus(); }
-            else { linkInput.focus(); }
+            if(firstBad){ firstBad.focus(); }
             return;
           }
           var text = "আমি সেটআপ করে নিতে চাই। এটা আমার চ্যানেল লিঙ্ক। Payment করে screenshot পাঠাচ্ছি।\nনাম: " + name + "\nফোন: " + phone + "\nচ্যানেল লিঙ্ক: " + link;
