@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Creator দিশারি — কনটেন্ট ক্রিয়েটরদের জন্য ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান" />
+    <link rel="icon" href="data:," />
+    <title>Creator দিশারি — ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0B1020;
+        --bg2:#0a1230;
+        --panel:#0e1734;
+        --panel2:#132046;
+        --line:rgba(148,178,255,.16);
+        --ink:#F2EDE3;
+        --muted:#9db1d8;
+        --faint:#6e82ad;
+        --gold:#D4AF37;
+        --gold-soft:#f2c14e;
+        --cyan:#00E5FF;
+        --violet:#8b5cf6;
+        --green:#22c55e;
+        --green-soft:#4ade80;
+        --radius:18px;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        font-family:"Hind Siliguri", sans-serif;
+        font-size:18px;
+        line-height:1.9;
+        color:var(--ink);
+        background:
+          radial-gradient(720px 420px at 12% -6%, rgba(34,197,94,.16), transparent 62%),
+          radial-gradient(680px 460px at 108% 4%, rgba(212,175,55,.13), transparent 60%),
+          radial-gradient(900px 700px at 50% 115%, rgba(56,130,246,.15), transparent 62%),
+          linear-gradient(180deg, var(--bg2), var(--bg) 340px);
+        min-height:100vh;
+      }
+      body::before{
+        content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+        background:repeating-linear-gradient(0deg, rgba(180,205,255,.028) 0 1px, transparent 1px 4px);
+      }
+      .wrap{ position:relative; z-index:1; max-width:660px; margin:0 auto; padding:26px 16px 56px; }
+      button, a{ min-height:2.75rem; }
+      p{ margin:0 0 18px; }
+
+      /* ---------- Brand ---------- */
+      .brand{ text-align:center; padding:8px 0 18px; }
+      .brand .mark{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:58px; height:58px; border-radius:16px; margin-bottom:12px;
+        background:linear-gradient(145deg,#1b2c5c,#0d1734);
+        border:1px solid rgba(212,175,55,.45);
+        box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+      }
+      .brand h1{
+        margin:0; font-family:"Archivo",sans-serif; font-weight:900;
+        font-size:clamp(26px,7vw,40px); letter-spacing:.06em; color:var(--gold);
+        line-height:1.15; white-space:nowrap;
+      }
+      .brand .tagline{
+        margin:10px 0 0; font-size:clamp(18px,4.8vw,22px); font-weight:700;
+        line-height:1.6; color:var(--ink);
+      }
+      .brand .rule{
+        width:84px; height:3px; margin:16px auto 0; border-radius:2px;
+        background:linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
+      }
+
+      /* ---------- API badge ---------- */
+      .api-wrap{ text-align:center; padding:6px 0 4px; }
+      .api-badge{
+        display:inline-flex; align-items:center; gap:10px;
+        padding:12px 22px; border-radius:999px;
+        background:linear-gradient(115deg, rgba(0,229,255,.20), rgba(139,92,246,.22));
+        border:1.5px solid var(--cyan);
+        box-shadow:0 0 18px rgba(0,229,255,.45), 0 0 38px rgba(139,92,246,.30), inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      .api-badge .en{
+        font-family:"Archivo",sans-serif; font-weight:900; white-space:nowrap;
+        font-size:17px; letter-spacing:.2em; color:#a5f3fc; line-height:1;
+        text-shadow:0 0 12px rgba(0,229,255,.55);
+      }
+      .api-badge .bn{ font-size:14px; font-weight:600; color:#ddd6fe; line-height:1; white-space:nowrap; }
+
+      /* ---------- Generic card ---------- */
+      .card{
+        position:relative;
+        background:linear-gradient(180deg, var(--panel2), var(--panel) 190px);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:22px 20px;
+        margin:0 0 18px;
+        box-shadow:0 24px 60px rgba(0,0,0,.5);
+        overflow:hidden;
+      }
+      .card::before{
+        content:""; position:absolute; top:0; left:0; right:0; height:2px;
+        background:linear-gradient(90deg, transparent, var(--gold) 30%, #ffe9ad 50%, var(--gold) 70%, transparent);
+      }
+      .card p:last-child{ margin-bottom:0; }
+      .lead{ font-size:19px; font-weight:600; }
+
+      /* Pull-quote style for the two strongest lines */
+      .quote{
+        border-right:4px solid var(--gold);
+        background:linear-gradient(120deg, rgba(212,175,55,.14), rgba(212,175,55,.03));
+        border-radius:14px;
+        padding:18px;
+        font-size:20px; font-weight:700; line-height:1.8;
+        margin:0 0 18px;
+      }
+      .quote.question{
+        border-right-color:var(--cyan);
+        background:linear-gradient(120deg, rgba(0,229,255,.12), rgba(139,92,246,.08));
+        text-align:center;
+        font-size:21px;
+      }
+
+      .sec-label{
+        display:flex; align-items:center; gap:10px;
+        margin:26px 2px 12px; font-family:"Hind Siliguri",sans-serif; font-weight:700;
+        font-size:17px; letter-spacing:0; color:var(--gold);
+      }
+      .sec-label::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+      /* ---------- Method cards ---------- */
+      .method{ padding:0 0 22px; }
+      .method .m-head{
+        padding:20px 20px 0; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+      }
+      .method .m-num{
+        font-family:"Archivo",sans-serif; font-weight:900; font-size:13px; letter-spacing:.14em;
+        padding:6px 12px; border-radius:999px; flex:0 0 auto;
+      }
+      .method .m-name{
+        font-family:"Archivo",sans-serif; font-weight:800; font-size:21px; line-height:1.3;
+      }
+      .method .m-body{ padding:14px 20px 0; }
+      .method .cover{
+        display:block; margin:16px 14px 0; border-radius:14px; overflow:hidden;
+        border:1px solid var(--line); line-height:0;
+      }
+      .method .cover img{ width:100%; height:auto; display:block; }
+      .method .cover-cap{ text-align:center; color:var(--faint); font-size:13.5px; margin:10px 0 0; }
+      .method-gold{ border-top:3px solid var(--gold); }
+      .method-gold .m-num{ background:rgba(212,175,55,.16); border:1px solid rgba(212,175,55,.55); color:var(--gold-soft); }
+      .method-gold .m-name{ color:var(--gold-soft); }
+      .method-cyan{ border-top:3px solid var(--cyan); }
+      .method-cyan .m-num{ background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.55); color:#a5f3fc; }
+      .method-cyan .m-name{ color:#a5f3fc; }
+      .method-violet{ border-top:3px solid var(--violet); }
+      .method-violet .m-num{ background:rgba(139,92,246,.16); border:1px solid rgba(139,92,246,.6); color:#ddd6fe; }
+      .method-violet .m-name{ color:#ddd6fe; }
+
+      /* ---------- Channel methods ---------- */
+      .steps{ display:flex; flex-direction:column; gap:12px; margin:0 0 18px; }
+      .step{
+        display:flex; gap:14px; align-items:flex-start;
+        background:rgba(255,255,255,.035); border:1px solid var(--line);
+        border-radius:14px; padding:16px;
+      }
+      .step .n{
+        flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Archivo",sans-serif; font-weight:900; font-size:17px; color:#081018;
+        background:linear-gradient(145deg, var(--gold-soft), var(--gold));
+        box-shadow:0 6px 14px rgba(0,0,0,.38);
+      }
+      .step p{ margin:0; font-size:18px; font-weight:600; line-height:1.8; }
+
+      /* ---------- Free bonus ---------- */
+      .bonus{
+        margin:0 0 18px; padding:16px 18px; border-radius:14px;
+        background:linear-gradient(120deg, rgba(212,175,55,.16), rgba(212,175,55,.05));
+        border:1px solid rgba(212,175,55,.4); font-size:18px; font-weight:600; color:#ffe9ad;
+        display:flex; gap:12px; align-items:flex-start; line-height:1.8;
+      }
+
+      /* ---------- Customer details ---------- */
+      .need-list{ display:flex; flex-direction:column; gap:12px; margin:0 0 14px; }
+      .need{
+        display:flex; gap:14px; align-items:flex-start;
+        background:rgba(0,229,255,.05); border:1px solid rgba(0,229,255,.28);
+        border-radius:14px; padding:16px;
+      }
+      .need .n{
+        flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Archivo",sans-serif; font-weight:900; font-size:17px; color:#081018;
+        background:linear-gradient(145deg, #7df3ff, var(--cyan));
+        box-shadow:0 6px 14px rgba(0,0,0,.38);
+      }
+      .need .t{ font-size:19px; font-weight:700; line-height:1.6; }
+      .need .d{ font-size:16px; color:var(--muted); line-height:1.7; margin-top:2px; }
+      .need .must{
+        display:inline-block; margin-top:8px; padding:4px 12px; border-radius:999px;
+        background:rgba(34,197,94,.14); border:1px solid rgba(34,197,94,.55);
+        color:var(--green-soft); font-size:13.5px; font-weight:700;
+      }
+      .no-access{
+        margin:0 0 14px; padding:16px 18px; border-radius:14px;
+        border:1px solid rgba(34,197,94,.4); background:rgba(34,197,94,.07);
+        font-size:18px; font-weight:700; color:#cfe6d4; line-height:1.8; text-align:center;
+      }
+      .wa-note{ color:var(--muted); font-size:16px; text-align:center; margin:0; }
+
+      /* ---------- Price & payment ---------- */
+      .price{ text-align:center; }
+      .price .amount{
+        font-size:clamp(34px,9vw,44px); font-weight:700; color:var(--gold);
+        line-height:1.3; margin:4px 0 6px;
+      }
+      .price .once{
+        display:inline-block; padding:5px 16px; border-radius:999px;
+        background:rgba(212,175,55,.14); border:1px solid rgba(212,175,55,.45);
+        color:var(--gold-soft); font-size:14px; font-weight:700;
+      }
+      .price .includes{ margin-top:14px; color:var(--muted); font-size:16.5px; line-height:1.8; }
+      .pay{
+        margin-top:18px; padding:16px; border-radius:14px;
+        background:rgba(255,255,255,.035); border:1px solid var(--line);
+      }
+      .pay .methods{ font-size:19px; font-weight:700; }
+      .pay .number{
+        font-family:"Archivo",sans-serif; font-weight:800; font-size:26px;
+        letter-spacing:.06em; color:var(--ink); margin:6px 0 12px; word-break:break-all;
+      }
+      .copy-btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        min-height:48px; padding:10px 22px; border-radius:12px; cursor:pointer;
+        background:transparent; border:1.5px solid var(--gold); color:var(--gold-soft);
+        font-family:"Hind Siliguri",sans-serif; font-size:16.5px; font-weight:700;
+      }
+      .copy-btn.done{ background:rgba(34,197,94,.16); border-color:var(--green); color:var(--green-soft); }
+
+      /* ---------- CTA ---------- */
+      .cta{ text-align:center; }
+      .cta .ask{ font-size:20px; font-weight:700; line-height:1.8; margin:0 0 16px; }
+      .cta a.wa{
+        display:flex; align-items:center; justify-content:center; gap:10px;
+        min-height:56px; border-radius:14px; text-decoration:none;
+        background:#1faa55; color:#fff; font-weight:700; font-size:19px;
+        box-shadow:0 12px 26px rgba(31,170,85,.35);
+      }
+      .cta a.wa:active{ transform:translateY(1px); }
+      .cta .sub{ text-align:center; color:var(--faint); font-size:14px; margin-top:10px; }
+
+      .foot{ text-align:center; color:var(--faint); font-size:14px; margin-top:28px; line-height:1.8; }
+      .foot .en{ font-family:"Archivo",sans-serif; letter-spacing:.26em; font-size:11px; text-transform:uppercase; }
+
+      @media (max-width:520px){
+        body{ font-size:18px; }
+        .brand h1{ font-size:26px; }
+        .card{ padding:20px 16px; }
+        .method .cover{ margin:16px 10px 0; }
+        .api-badge .en{ font-size:15.5px; letter-spacing:.16em; }
+        .api-badge .bn{ font-size:13px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        *{ animation:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.1-8 9.5C7.4 20.1 4 17 4 12V6l8-3.5Z" stroke="#D4AF37" stroke-width="1.7"/><path d="m8.8 12.1 2.2 2.2 4.2-4.4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h1>Creator দিশারি</h1>
+        <p class="tagline">কনটেন্ট ক্রিয়েটরদের জন্য ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান</p>
+        <div class="rule" aria-hidden="true"></div>
+      </header>
+
+      <div class="api-wrap">
+        <span class="api-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.1-8 9.5C7.4 20.1 4 17 4 12V6l8-3.5Z" stroke="#00E5FF" stroke-width="1.8"/><rect x="9" y="10.2" width="6" height="4.6" rx="1" stroke="#a78bfa" stroke-width="1.6"/><path d="M10.2 10.2V8.6a1.8 1.8 0 0 1 3.6 0v1.6" stroke="#a78bfa" stroke-width="1.6"/></svg>
+          <span class="api-text">
+            <span class="en">API PROTECTED</span>
+            <span class="bn">API যাচাই সক্রিয়</span>
+          </span>
+        </span>
+      </div>
+
+      <div class="card">
+        <p class="lead">আমাদের প্রতিটি Method API PROTECTED. কারো সাথে কারোটা মিলবে না এবং প্রতিটি প্যাকেজ QR Activated— শুধু নির্দিষ্ট ক্রেতার জন্য নিবন্ধিত।</p>
+      </div>
+
+      <p class="quote">কনটেন্টের অরিজিনালিটি ঠিক না থাকলে আপনার সামনে আগানোর কোনো প্রয়োজন নেই।</p>
+
+      <div class="card">
+        <p>আপনার ভিউ কম-বেশি যা-ই হচ্ছে— দিন শেষে যদি মনিটাইজ রিজেক্ট হয়, তবে মাসব্যাপী সময় নষ্ট করে কী লাভ? দেশের বর্তমান পরিস্থিতিতে পাশাপাশি একটা আয়ের উৎস না থাকলে সংসার চালানো কষ্টসাধ্য। তাই যেটা করছি, সেটার ফল যেন ভোগ করতে পারি — এটাই আমাদের সবার কাম্য।</p>
+        <p>Reused, Inauthentic, Mass-produced — এই তিন অভিযোগের যেকোনো একটা লাগলেই মনিটাইজেশন আটকে যায়, ভিডিও যত ভালোই হোক।</p>
+        <p>আমরা সেই কাজটাই করে দেই — আপনার প্রতিটা কনটেন্ট যাতে নিজস্ব অরিজিনালিটি ধরে রাখে, আর মনিটাইজেশনের পথটা পরিষ্কার হয়, যাতে— প্ল্যাটফর্ম তাতে অরিজিনাল ভ্যালু পায়, তখন ভিউও স্বাভাবিকের তুলনায় বাড়তে থাকে। মানে একই কাজে দুটো লাভ: মনিটাইজেশনের ঝুঁকি দূর হয়, সাথে ভিউ বাড়ার পথও খুলে যায়।</p>
+        <p>সমাধান হিসেবে আমরা দীর্ঘদিন রিসার্চ ও অ্যানালাইসিস করে বানিয়েছি তিনটি প্রধান মেথড:</p>
+      </div>
+
+      <div class="sec-label">প্রধান মেথডগুলো</div>
+
+      <!-- প্রথম মেথড: Brain & Governor -->
+      <section class="card method method-gold" aria-label="প্রথম মেথড — Brain and Governor">
+        <div class="m-head">
+          <span class="m-num">প্রথম</span>
+          <span class="m-name">Brain &amp; Governor</span>
+        </div>
+        <a class="cover" href="assets/cover-brain-governor.png" target="_blank" rel="noopener">
+          <img src="assets/cover-brain-governor.png" alt="Brain and Governor — প্রথম পাতা" loading="lazy" />
+        </a>
+        <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন</p>
+        <div class="m-body">
+          <p>এটা পুরো কাজের মাথা বা মস্তিষ্ক হিসেবে কাজ করবে। আপনার YouTube বা Facebook চ্যানেলের জন্য A to Z আপনি কী চান, দর্শক কী দেখতে চায় — আগে এটা বুঝবে, তারপর ঠিক করবে, কোন কাজ কোন মেথড করবে, সব কাজ ঠিকভাবে চলছে কিনা । AI অনেক সময় উল্টাপাল্টা কাজ করে — সেই উল্টাপাল্টা কাজকে কন্ট্রোলে নিয়ে আসার জন্যই Brain &amp; Governor।</p>
+        </div>
+      </section>
+
+      <!-- দ্বিতীয় মেথড: Content Intelligence -->
+      <section class="card method method-cyan" aria-label="দ্বিতীয় মেথড — Content Intelligence">
+        <div class="m-head">
+          <span class="m-num">দ্বিতীয়</span>
+          <span class="m-name">Content Intelligence</span>
+        </div>
+        <a class="cover" href="assets/cover-content-intelligence.png" target="_blank" rel="noopener">
+          <img src="assets/cover-content-intelligence.png" alt="Content Intelligence — প্রথম পাতা" loading="lazy" />
+        </a>
+        <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন</p>
+        <div class="m-body">
+          <p>আর এটাই সবচেয়ে গুরুত্বপূর্ণ। মনিটাইজেশন রিজেক্ট হওয়ার যত কারণ আছে — Reused Content, Inauthentic Content, Mass-produced-সহ আরও যা যা আছে — এই সবগুলোকে এটা আটকে দেয়। এটা ঠিক করে — কী বানাবেন, কেন বানাবেন, দর্শক তাতে নতুন কী পাবে। যদি কোনো Idea-তে অন্যের মতো হওয়ার বা নিয়ম ভাঙার ঝুঁকি থাকে, ভিডিও বানানোর আগেই এটা ধরে ফেলবে। ঠিক করবে। তারপর আবার যাচাই করবে, আর সংশোধিত পথে, অরিজিনালিটি মেইনটেইন করে সম্পূর্ণ কনটেন্ট ক্রিয়েশনটাকে পরিচালিত করে। আর অরিজিনালিটি মেইনটেইন হলে শুধু মনিটাইজেশনই নিরাপদ থাকে না — কনটেন্ট হয় সবার থেকে আলাদা, দর্শক পায় নতুন কিছু এবং ইউটিউব-ফেসবুক পায় অরিজিনাল ও অথেনটিক ভ্যালু । তখন ইনশাআল্লাহ ভিউও স্বাভাবিকের তুলনায় বাড়তে থাকে।</p>
+        </div>
+      </section>
+
+      <!-- তৃতীয় মেথড: Visual Execution Intelligence -->
+      <section class="card method method-violet" aria-label="তৃতীয় মেথড — Visual Execution Intelligence">
+        <div class="m-head">
+          <span class="m-num">তৃতীয়</span>
+          <span class="m-name">Visual Execution Intelligence</span>
+        </div>
+        <a class="cover" href="assets/cover-visual-execution.png" target="_blank" rel="noopener">
+          <img src="assets/cover-visual-execution.png" alt="Visual Execution Intelligence — প্রথম পাতা" loading="lazy" />
+        </a>
+        <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন</p>
+        <div class="m-body">
+          <p>এটা নিজে Prompt লেখে না। এটা শুধু পথ দেখিয়ে দেয়, যাতে অন্যের প্রম্পট ঢুকে না পড়ে আর Characters অনাকাঙ্ক্ষিত আচরণ না করে। ভিডিওটা দেখতে কেমন হবে — মানুষ, জায়গা, ক্যামেরা, আলো, এক দৃশ্যের সাথে আরেক দৃশ্যের মিল — এই সবের নিয়ম ঠিক করে.</p>
+        </div>
+      </section>
+
+      <div class="card">
+        <p>মনিটাইজেশন রিজেক্টের ব্যাপারটা তো গেল। এখন আসি কাজের সুবিধায়। যাতে কন্টেন্ট তৈরি করা আপনার জন্য সহজ হয়, আর অত্যন্ত কম সময়ে তৈরি করতে পারেন — সেজন্য আপনার চ্যানেল অনুযায়ী আরও তিনটি মেথড থাকবে যেগুলো সরাসরি কাজ করে:</p>
+      </div>
+
+      <div class="sec-label">আপনার চ্যানেলের জন্য আরও তিনটি মেথড</div>
+
+      <div class="steps">
+        <div class="step"><span class="n">১</span><p>এক নম্বর — Script মেথড, শুধু আপনার চ্যানেলের জন্য স্ক্রিপ্ট তৈরির জন্য।</p></div>
+        <div class="step"><span class="n">২</span><p>দুই নম্বর — Script to Video মেথড, স্ক্রিপ্ট থেকে সরাসরি ভিডিও বানানোর জন্য।</p></div>
+        <div class="step"><span class="n">৩</span><p>তিন নম্বর — SEO ও Thumbnail মেথড, ভিডিওটা সঠিক দর্শকের কাছে পৌঁছানোর জন্য।</p></div>
+      </div>
+
+      <div class="card">
+        <p>সুতরাং, All প্রসেসে idea থেকে আপলোড পর্যন্ত, প্রতিটা ধাপে যাচাই হয়। এগুলো আপনার চ্যানেলের ডিটেইলস অনুযায়ী, শুধু আপনার জন্যই তৈরি হবে। আপনার চ্যানেলের কোনো ধরনের অ্যাক্সেস আমাদের দিতে হবে না।</p>
+      </div>
+
+      <div class="bonus">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:0 0 auto; margin-top:4px;"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7m0 0H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z" stroke="#D4AF37" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>সাথে ফ্রি থাকছে ভিডিও বানানোর জন্য Muse AI এজেন্টসহ অ্যাকাউন্ট এবং পুরো সেটআপ টিউটোরিয়াল। পাচ্ছেন নিজের কাজ গুছিয়ে করার পুরো একটা ব্যবস্থা। দামটা আমার অনেক দিনের পরিশ্রমের পারিশ্রমিক এবং নাগালের মধ্যেই।</span>
+      </div>
+
+      <p class="quote question">শেষে একটা প্রশ্ন — আরেকটা ভিডিওও কি একই ভুল দিয়ে শুরু করবেন?</p>
+
+      <div class="sec-label">অর্ডার করতে যা যা লাগবে</div>
+
+      <div class="need-list">
+        <div class="need">
+          <span class="n">১</span>
+          <div>
+            <div class="t">চ্যানেল নেম</div>
+            <div class="d">আপনার YouTube বা Facebook চ্যানেলের নাম</div>
+            <span class="must">অবশ্যই লাগবে — স্কিপ করা যাবে না</span>
+          </div>
+        </div>
+        <div class="need">
+          <span class="n">২</span>
+          <div>
+            <div class="t">চ্যানেল ক্যাটাগরি বা নিশ</div>
+            <div class="d">আপনার চ্যানেল কোন বিষয়ে — ক্যাটাগরি আর নিশ একসাথে জানালেই হবে</div>
+            <span class="must">অবশ্যই লাগবে — স্কিপ করা যাবে না</span>
+          </div>
+        </div>
+        <div class="need">
+          <span class="n">৩</span>
+          <div>
+            <div class="t">চ্যানেলের লিঙ্ক অথবা ড্যাশবোর্ডের স্ক্রিনশট</div>
+            <div class="d">লিঙ্ক অথবা স্ক্রিনশট — যেকোনো একটা দিলেই হবে, যাতে আমরা আপনার চ্যানেলটা দেখে সেভাবে কাজ করে দিতে পারি</div>
+            <span class="must">অবশ্যই লাগবে — স্কিপ করা যাবে না</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="no-access">চ্যানেলের কোনো মেইল বা পাসওয়ার্ড লাগবে না।</p>
+      <p class="wa-note">এই ডিটেইলসগুলো WhatsApp-এ পাঠিয়ে দিলেই হবে।</p>
+
+      <div class="sec-label">দাম ও পেমেন্ট</div>
+
+      <div class="card price">
+        <div class="amount">এক হাজার ৳ মাত্র</div>
+        <span class="once">একবারের পেমেন্ট — সব মিলিয়ে</span>
+        <p class="includes">ছয়টি মেথড, Muse AI অ্যাকাউন্ট, সেটআপ, টিউটোরিয়াল ও সাপোর্টসহ — সব কাজ করে দেওয়া সহ। আপনি শুধু ভিডিও বানাবেন।</p>
+        <div class="pay">
+          <div class="methods">বিকাশ / নগদ / রকেট — Send Money</div>
+          <div class="number" id="payNum">01648411393</div>
+          <button class="copy-btn" type="button" id="copyBtn" onclick="copyPay()">নম্বর কপি করুন</button>
+        </div>
+      </div>
+
+      <div class="card cta">
+        <p class="ask">অর্ডার করবেন? তাহলে WhatsApp-এ মেসেজ করুন — আপনার চ্যানেলের ডিটেইলস পাঠালেই হবে।</p>
+        <a class="wa" href="https://wa.me/8801905838214?text=%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E2%80%94%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%A0%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%2C%20%E0%A6%95%E0%A7%80%E0%A6%AD%E0%A6%BE%E0%A6%AC%E0%A7%87%20%E0%A6%95%E0%A6%B0%E0%A6%AC%E0%A7%87%E0%A6%A8%3F%20%E0%A6%96%E0%A6%B0%E0%A6%9A%20%E0%A6%95%E0%A6%A4%20%E0%A6%B9%E0%A6%AC%E0%A7%87%3F" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          WhatsApp-এ মেসেজ করুন
+        </a>
+        <div class="sub">WhatsApp: 01905838214</div>
+      </div>
+
+      <p class="foot">
+        <span class="en">Creator Dishari</span><br />
+        কনটেন্ট ক্রিয়েটরদের জন্য ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান
+      </p>
+    </div>
+
+    <script>
+      function copyPay(){
+        var num = document.getElementById("payNum").textContent.trim();
+        var btn = document.getElementById("copyBtn");
+        function done(){
+          btn.textContent = "কপি হয়েছে ✓";
+          btn.classList.add("done");
+          setTimeout(function(){ btn.textContent = "নম্বর কপি করুন"; btn.classList.remove("done"); }, 2500);
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(num).then(done, function(){ fallback(); });
+        } else { fallback(); }
+        function fallback(){
+          var t = document.createElement("textarea");
+          t.value = num; document.body.appendChild(t); t.select();
+          try{ document.execCommand("copy"); }catch(e){}
+          document.body.removeChild(t); done();
+        }
+      }
+    </script>
+  </body>
+</html>
