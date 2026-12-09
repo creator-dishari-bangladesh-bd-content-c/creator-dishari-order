@@ -59,6 +59,11 @@
         background:linear-gradient(145deg,#1b2c5c,#0d1734);
         border:1px solid rgba(212,175,55,.45);
         box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+        animation:markFloat 3s ease-in-out infinite;
+      }
+      @keyframes markFloat{
+        0%,100%{ transform:translateY(0); box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 rgba(212,175,55,0); }
+        50%{ transform:translateY(-3px); box-shadow:0 13px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08), 0 0 18px rgba(212,175,55,.35); }
       }
       .brand h1{
         margin:0; font-family:"Archivo",sans-serif; font-weight:900;
@@ -89,6 +94,12 @@
         text-shadow:0 0 12px rgba(0,229,255,.55);
       }
       .api-badge .bn{ font-size:14px; font-weight:600; color:#ddd6fe; line-height:1; white-space:nowrap; }
+      .api-badge .spin-ring{
+        width:16px; height:16px; flex:0 0 auto; border-radius:50%;
+        border:2px solid rgba(0,229,255,.25); border-top-color:#00E5FF;
+        animation:spin 1.8s linear infinite;
+      }
+      @keyframes spin{ to{ transform:rotate(360deg); } }
 
       /* ---------- Generic card ---------- */
       .card{
@@ -151,12 +162,6 @@
       }
       .method .m-body{ padding:14px 20px 0; }
       .m-flex{ display:flex; flex-direction:column; }
-      @media (min-width:768px){
-        .m-flex{ flex-direction:row; align-items:flex-start; gap:20px; }
-        .m-flex .m-body{ flex:1 1 auto; order:1; }
-        .m-flex .m-side{ flex:0 0 320px; order:2; padding:14px 20px 0 0; }
-        .m-flex .m-side .cover{ width:100%; max-width:320px; margin:0 auto; }
-      }
       .method .cover{
         display:block; max-width:340px; width:calc(100% - 28px); margin:16px auto 0; border-radius:14px; overflow:hidden;
         border:1px solid var(--line); line-height:0;
@@ -241,7 +246,7 @@
         margin-top:18px; padding:16px; border-radius:14px; text-align:center;
         background:rgba(255,255,255,.035); border:1px solid var(--line);
       }
-      .pay .methods{ font-size:19px; font-weight:700; }
+      .pay .methods{ font-size:19px; font-weight:700; display:inline-block; border-bottom:3px solid #2563EB; padding-bottom:10px; }
       .pay .number{
         font-family:"Archivo",sans-serif; font-weight:800; font-size:26px;
         letter-spacing:.06em; color:var(--ink); margin:6px 0 12px; word-break:break-all;
@@ -272,6 +277,10 @@
       /* ---------- Symbol note ---------- */
       .symbol-note{
         text-align:center; color:var(--gold-soft); font-size:20px; font-weight:700;
+        margin:0 0 16px; line-height:1.8;
+      }
+      .just-symbol{
+        text-align:center; color:var(--muted); font-size:16px; font-weight:600;
         margin:0 0 16px; line-height:1.8;
       }
 
@@ -337,6 +346,7 @@
       <div class="api-wrap">
         <span class="api-badge">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.1-8 9.5C7.4 20.1 4 17 4 12V6l8-3.5Z" stroke="#00E5FF" stroke-width="1.8"/><rect x="9" y="10.2" width="6" height="4.6" rx="1" stroke="#a78bfa" stroke-width="1.6"/><path d="M10.2 10.2V8.6a1.8 1.8 0 0 1 3.6 0v1.6" stroke="#a78bfa" stroke-width="1.6"/></svg>
+          <span class="spin-ring" aria-hidden="true"></span>
           <span class="api-text">
             <span class="en">API PROTECTED</span>
             <span class="bn">API যাচাই সক্রিয়</span>
@@ -360,6 +370,8 @@
       <h2 class="sec-title">প্রধান মেথডগুলো</h2>
 
       <p class="symbol-note">প্রধান মেথডগুলোর Cover সিম্বল নিচে দেখানো হলো, কিন্তু সম্পূর্ণ সেটআপ আমরা করে দেবো।</p>
+
+      <p class="just-symbol">এটা শুধু সিম্বল — পুরো মেথডটা আমরা সেটআপ করে দেবো।</p>
 
       <!-- প্রথম মেথড: Brain & Governor -->
       <section class="card method method-gold" aria-label="প্রথম মেথড — Brain and Governor">
@@ -450,6 +462,7 @@
       </div>
 
       <div class="card link-card">
+        <p class="no-access">চ্যানেলের কোনো মেইল বা পাসওয়ার্ড লাগবে না।</p>
         <div class="field">
           <label for="custName">কাস্টমারের নাম <span class="must-inline">অবশ্যই লাগবে</span></label>
           <input type="text" id="custName" placeholder="আপনার নাম লিখুন" autocomplete="name" />
@@ -466,7 +479,6 @@
           <p class="link-warn" id="linkWarn" hidden>চ্যানেল লিঙ্ক দেওয়া হয়নি।</p>
           <p class="usa-note">USA কনটেন্ট হলে USA IP দিয়ে চেক করা হবে।</p>
         </div>
-        <p class="no-access">চ্যানেলের কোনো মেইল বা পাসওয়ার্ড লাগবে না।</p>
       </div>
 
       <div class="sec-label center">পেমেন্ট</div>
@@ -482,7 +494,7 @@
       <p class="halal-note">এটা আমাদের দীর্ঘদিনের রিসার্চের ফল। সুতরাং 'আগে কাজ করে দেন, পরে পেমেন্ট করবো' — এটা বলে লজ্জা দেবেন না kindly। আপনার টাকা আমানত স্বরূপ রেখে আমরা কাজ করে দেবো। আমাদের ফুল প্রসেস আলহামদুলিল্লাহ হালাল পথে।</p>
 
       <div class="card cta">
-        <p class="ask">অর্ডার করবেন? তাহলে WhatsApp-এ মেসেজ করুন — আপনার চ্যানেলের ডিটেইলস পাঠালেই হবে।</p>
+        <p class="ask">নিচের WhatsApp বাটনে ক্লিক করুন — আপনার লেখা তথ্যগুলো WhatsApp-এ যাবে, সেখানে Send চাপলেই হবে।</p>
         <a class="wa" id="waBtn" href="https://wa.me/8801905838214" target="_blank" rel="noopener">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
           WhatsApp-এ মেসেজ করুন
