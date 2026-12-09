@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Creator দিশারি — কনটেন্ট ক্রিয়েটরদের জন্য ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান" />
+    <meta name="description" content="Creator Dishari — কনটেন্ট ক্রিয়েটরদের জন্য ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান" />
     <link rel="icon" href="data:," />
-    <title>Creator দিশারি — ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান</title>
+    <title>Creator Dishari — ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -145,7 +145,7 @@
       }
       .method .m-body{ padding:14px 20px 0; }
       .method .cover{
-        display:block; margin:16px 14px 0; border-radius:14px; overflow:hidden;
+        display:block; max-width:340px; width:calc(100% - 28px); margin:16px auto 0; border-radius:14px; overflow:hidden;
         border:1px solid var(--line); line-height:0;
       }
       .method .cover img{ width:100%; height:auto; display:block; }
@@ -256,11 +256,41 @@
       .foot{ text-align:center; color:var(--faint); font-size:14px; margin-top:28px; line-height:1.8; }
       .foot .en{ font-family:"Archivo",sans-serif; letter-spacing:.26em; font-size:11px; text-transform:uppercase; }
 
+      /* ---------- Symbol note ---------- */
+      .symbol-note{
+        text-align:center; color:var(--gold-soft); font-size:17px; font-weight:600;
+        margin:0 0 16px; line-height:1.8;
+      }
+
+      /* ---------- Channel link ---------- */
+      .link-card label{ display:block; font-size:19px; font-weight:700; margin-bottom:10px; line-height:1.7; }
+      .link-card .must-inline{
+        display:inline-block; margin-left:8px; padding:3px 12px; border-radius:999px;
+        background:rgba(34,197,94,.14); border:1px solid rgba(34,197,94,.55);
+        color:var(--green-soft); font-size:13.5px; font-weight:700; vertical-align:middle;
+      }
+      .link-card input[type="url"]{
+        width:100%; min-height:54px; padding:12px 16px; border-radius:12px;
+        background:#0a1230; border:1.5px solid rgba(0,229,255,.45); color:var(--ink);
+        font-family:"Hind Siliguri",sans-serif; font-size:17px; outline:none;
+      }
+      .link-card input[type="url"]:focus{ border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,229,255,.18); }
+      .link-card input[type="url"]::placeholder{ color:var(--faint); }
+      .link-warn{ color:#f87171; font-weight:700; font-size:16.5px; margin:10px 0 0; }
+      .card > .pay:first-child{ margin-top:0; }
+
+      /* ---------- Halal note ---------- */
+      .halal-note{
+        border-right:4px solid var(--gold);
+        background:linear-gradient(120deg, rgba(212,175,55,.14), rgba(212,175,55,.03));
+        border-radius:14px; padding:18px; font-size:18px; font-weight:600; line-height:1.9; margin:0 0 18px;
+      }
+
       @media (max-width:520px){
         body{ font-size:18px; }
         .brand h1{ font-size:26px; }
         .card{ padding:20px 16px; }
-        .method .cover{ margin:16px 10px 0; }
+        .method .cover{ margin:16px auto 0; }
         .api-badge .en{ font-size:15.5px; letter-spacing:.16em; }
         .api-badge .bn{ font-size:13px; }
       }
@@ -276,7 +306,7 @@
         <div class="mark" aria-hidden="true">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.1-8 9.5C7.4 20.1 4 17 4 12V6l8-3.5Z" stroke="#D4AF37" stroke-width="1.7"/><path d="m8.8 12.1 2.2 2.2 4.2-4.4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <h1>Creator দিশারি</h1>
+        <h1>Creator Dishari</h1>
         <p class="tagline">কনটেন্ট ক্রিয়েটরদের জন্য ভিডিও মনিটাইজেশনের সম্পূর্ণ সমাধান</p>
         <div class="rule" aria-hidden="true"></div>
       </header>
@@ -306,6 +336,8 @@
 
       <div class="sec-label">প্রধান মেথডগুলো</div>
 
+      <p class="symbol-note">প্রধান মেথডগুলোর কিছুটা সিম্বল নিচে দেওয়া হলো। সম্পূর্ণ সেটআপ আমরা করে দেবো।</p>
+
       <!-- প্রথম মেথড: Brain & Governor -->
       <section class="card method method-gold" aria-label="প্রথম মেথড — Brain and Governor">
         <div class="m-head">
@@ -313,7 +345,7 @@
           <span class="m-name">Brain &amp; Governor</span>
         </div>
         <a class="cover" href="assets/cover-brain-governor.png" target="_blank" rel="noopener">
-          <img src="assets/cover-brain-governor.png" alt="Brain and Governor — প্রথম পাতা" loading="lazy" />
+          <img src="assets/symbol-brain-governor.png" alt="Brain and Governor — মেথড সিম্বল" loading="lazy" />
         </a>
         <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন</p>
         <div class="m-body">
@@ -328,7 +360,7 @@
           <span class="m-name">Content Intelligence</span>
         </div>
         <a class="cover" href="assets/cover-content-intelligence.png" target="_blank" rel="noopener">
-          <img src="assets/cover-content-intelligence.png" alt="Content Intelligence — প্রথম পাতা" loading="lazy" />
+          <img src="assets/symbol-content-intelligence.png" alt="Content Intelligence — মেথড সিম্বল" loading="lazy" />
         </a>
         <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন</p>
         <div class="m-body">
@@ -343,7 +375,7 @@
           <span class="m-name">Visual Execution Intelligence</span>
         </div>
         <a class="cover" href="assets/cover-visual-execution.png" target="_blank" rel="noopener">
-          <img src="assets/cover-visual-execution.png" alt="Visual Execution Intelligence — প্রথম পাতা" loading="lazy" />
+          <img src="assets/symbol-visual-execution.png" alt="Visual Execution Intelligence — মেথড সিম্বল" loading="lazy" />
         </a>
         <p class="cover-cap">ছবিতে চাপ দিলে পুরো পাতাটা বড় করে দেখতে পাবেন</p>
         <div class="m-body">
@@ -374,44 +406,24 @@
 
       <p class="quote question">শেষে একটা প্রশ্ন — আরেকটা ভিডিওও কি একই ভুল দিয়ে শুরু করবেন?</p>
 
-      <div class="sec-label">অর্ডার করতে যা যা লাগবে</div>
-
-      <div class="need-list">
-        <div class="need">
-          <span class="n">১</span>
-          <div>
-            <div class="t">চ্যানেল নেম</div>
-            <div class="d">আপনার YouTube বা Facebook চ্যানেলের নাম</div>
-            <span class="must">অবশ্যই লাগবে — স্কিপ করা যাবে না</span>
-          </div>
-        </div>
-        <div class="need">
-          <span class="n">২</span>
-          <div>
-            <div class="t">চ্যানেল ক্যাটাগরি বা নিশ</div>
-            <div class="d">আপনার চ্যানেল কোন বিষয়ে — ক্যাটাগরি আর নিশ একসাথে জানালেই হবে</div>
-            <span class="must">অবশ্যই লাগবে — স্কিপ করা যাবে না</span>
-          </div>
-        </div>
-        <div class="need">
-          <span class="n">৩</span>
-          <div>
-            <div class="t">চ্যানেলের লিঙ্ক অথবা ড্যাশবোর্ডের স্ক্রিনশট</div>
-            <div class="d">লিঙ্ক অথবা স্ক্রিনশট — যেকোনো একটা দিলেই হবে, যাতে আমরা আপনার চ্যানেলটা দেখে সেভাবে কাজ করে দিতে পারি</div>
-            <span class="must">অবশ্যই লাগবে — স্কিপ করা যাবে না</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="no-access">চ্যানেলের কোনো মেইল বা পাসওয়ার্ড লাগবে না।</p>
-      <p class="wa-note">এই ডিটেইলসগুলো WhatsApp-এ পাঠিয়ে দিলেই হবে।</p>
-
-      <div class="sec-label">দাম ও পেমেন্ট</div>
+      <div class="sec-label">দাম</div>
 
       <div class="card price">
         <div class="amount">এক হাজার ৳ মাত্র</div>
         <span class="once">একবারের পেমেন্ট — সব মিলিয়ে</span>
         <p class="includes">ছয়টি মেথড, Muse AI অ্যাকাউন্ট, সেটআপ, টিউটোরিয়াল ও সাপোর্টসহ — সব কাজ করে দেওয়া সহ। আপনি শুধু ভিডিও বানাবেন।</p>
+      </div>
+
+      <div class="card link-card">
+        <label class="link-label" for="chLink">আপনার চ্যানেলের লিঙ্ক <span class="must-inline">অবশ্যই লাগবে</span></label>
+        <input type="url" inputmode="url" id="chLink" placeholder="আপনার চ্যানেলের লিঙ্ক এখানে লিখুন" autocomplete="off" />
+        <p class="link-warn" id="linkWarn" hidden>চ্যানেল লিঙ্ক দেওয়া হয়নি।</p>
+        <p class="no-access">চ্যানেলের কোনো মেইল বা পাসওয়ার্ড লাগবে না।</p>
+      </div>
+
+      <div class="sec-label">পেমেন্ট</div>
+
+      <div class="card">
         <div class="pay">
           <div class="methods">বিকাশ / নগদ / রকেট — Send Money</div>
           <div class="number" id="payNum">01648411393</div>
@@ -419,9 +431,11 @@
         </div>
       </div>
 
+      <p class="halal-note">এটা আমাদের দীর্ঘদিনের রিসার্চের ফল। সুতরাং 'আগে কাজ করে দেন, পরে পেমেন্ট করবো' — এটা বলে লজ্জা দেবেন না kindly। আপনার টাকা আমানত স্বরূপ রেখে আমরা কাজ করে দেবো। আমাদের ফুল প্রসেস আলহামদুলিল্লাহ হালাল পথে।</p>
+
       <div class="card cta">
         <p class="ask">অর্ডার করবেন? তাহলে WhatsApp-এ মেসেজ করুন — আপনার চ্যানেলের ডিটেইলস পাঠালেই হবে।</p>
-        <a class="wa" href="https://wa.me/8801905838214?text=%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E2%80%94%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%A0%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%2C%20%E0%A6%95%E0%A7%80%E0%A6%AD%E0%A6%BE%E0%A6%AC%E0%A7%87%20%E0%A6%95%E0%A6%B0%E0%A6%AC%E0%A7%87%E0%A6%A8%3F%20%E0%A6%96%E0%A6%B0%E0%A6%9A%20%E0%A6%95%E0%A6%A4%20%E0%A6%B9%E0%A6%AC%E0%A7%87%3F" target="_blank" rel="noopener">
+        <a class="wa" id="waBtn" href="https://wa.me/8801905838214?text=%E0%A6%AE%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E2%80%94%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9F%E0%A6%BF%20%E0%A6%A0%E0%A6%BF%E0%A6%95%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%2C%20%E0%A6%95%E0%A7%80%E0%A6%AD%E0%A6%BE%E0%A6%AC%E0%A7%87%20%E0%A6%95%E0%A6%B0%E0%A6%AC%E0%A7%87%E0%A6%A8%3F%20%E0%A6%96%E0%A6%B0%E0%A6%9A%20%E0%A6%95%E0%A6%A4%20%E0%A6%B9%E0%A6%AC%E0%A7%87%3F" target="_blank" rel="noopener">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
           WhatsApp-এ মেসেজ করুন
         </a>
@@ -453,6 +467,23 @@
           document.body.removeChild(t); done();
         }
       }
+      (function(){
+        var input = document.getElementById("chLink");
+        var warn = document.getElementById("linkWarn");
+        var btn = document.getElementById("waBtn");
+        input.addEventListener("input", function(){ warn.hidden = true; });
+        btn.addEventListener("click", function(e){
+          var link = input.value.trim();
+          if(!link){
+            e.preventDefault();
+            warn.hidden = false;
+            input.focus();
+            return;
+          }
+          var text = "মনিটাইজেশন — আমার চ্যানেলের অরিজিনালিটি ঠিক করতে চাই, কীভাবে করবেন? খরচ কত হবে?\nআমার চ্যানেলের লিঙ্ক: " + link;
+          btn.href = "https://wa.me/8801905838214?text=" + encodeURIComponent(text);
+        });
+      })();
     </script>
   </body>
 </html>
