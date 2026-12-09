@@ -308,7 +308,8 @@
       .link-card input[type="tel"]::placeholder,
       .link-card input[type="url"]::placeholder{ color:var(--faint); }
       .link-warn{ color:#f87171; font-weight:700; font-size:16.5px; margin:10px 0 0; }
-      .usa-note{ color:var(--muted); font-size:15.5px; margin:10px 0 0; line-height:1.7; }
+      .phone-ok{ color:#4ade80; font-weight:700; font-size:16.5px; margin:10px 0 0; }
+      .usa-note{ color:#f87171; font-weight:700; font-size:15.5px; margin:10px 0 0; line-height:1.7; }
       .card > .pay:first-child{ margin-top:0; }
 
       /* ---------- Halal note ---------- */
@@ -472,6 +473,7 @@
           <label for="custPhone">সচল ফোন নম্বর <span class="must-inline">অবশ্যই লাগবে</span></label>
           <input type="tel" inputmode="tel" id="custPhone" placeholder="আপনার সচল ফোন নম্বর লিখুন" autocomplete="tel" />
           <p class="link-warn" id="phoneWarn" hidden>ফোন নম্বর দেওয়া হয়নি।</p>
+          <p class="phone-ok" id="phoneOk" hidden>✓ সঠিক নম্বর</p>
         </div>
         <div class="field">
           <label for="chLink">আপনার চ্যানেলের লিঙ্ক <span class="must-inline">অবশ্যই লাগবে</span></label>
@@ -533,10 +535,30 @@
         var linkInput = document.getElementById("chLink");
         var nameWarn = document.getElementById("nameWarn");
         var phoneWarn = document.getElementById("phoneWarn");
+        var phoneOk = document.getElementById("phoneOk");
         var linkWarn = document.getElementById("linkWarn");
         var btn = document.getElementById("waBtn");
+        function validPhone(raw){
+          var p = raw.replace(/[\s\-()]/g, "");
+          if(p.indexOf("00") === 0){ p = "+" + p.slice(2); }
+          if(/^01[3-9]\d{8}$/.test(p)){ return true; }
+          if(/^\+?8801[3-9]\d{8}$/.test(p)){ return true; }
+          if(/^\+?880/.test(p)){ return false; }
+          if(/^\+[1-9]\d{7,14}$/.test(p)){ return true; }
+          return false;
+        }
+        function checkPhone(showErr){
+          var v = phoneInput.value.trim();
+          if(!v){ phoneWarn.hidden = true; phoneOk.hidden = true; return false; }
+          if(validPhone(v)){ phoneWarn.hidden = true; phoneOk.hidden = false; return true; }
+          phoneOk.hidden = true;
+          if(showErr){ phoneWarn.textContent = "সঠিক ফোন নম্বর দিন।"; phoneWarn.hidden = false; }
+          else { phoneWarn.hidden = true; }
+          return false;
+        }
         nameInput.addEventListener("input", function(){ nameWarn.hidden = true; });
-        phoneInput.addEventListener("input", function(){ phoneWarn.hidden = true; });
+        phoneInput.addEventListener("input", function(){ checkPhone(false); });
+        phoneInput.addEventListener("blur", function(){ checkPhone(true); });
         linkInput.addEventListener("input", function(){ linkWarn.hidden = true; });
         btn.addEventListener("click", function(e){
           var name = nameInput.value.trim();
@@ -544,7 +566,8 @@
           var link = linkInput.value.trim();
           var ok = true;
           if(!name){ nameWarn.hidden = false; ok = false; }
-          if(!phone){ phoneWarn.hidden = false; ok = false; }
+          if(!phone){ phoneWarn.textContent = "ফোন নম্বর দেওয়া হয়নি।"; phoneWarn.hidden = false; phoneOk.hidden = true; ok = false; }
+          else if(!checkPhone(true)){ ok = false; }
           if(!link){ linkWarn.hidden = false; ok = false; }
           if(!ok){
             e.preventDefault();
