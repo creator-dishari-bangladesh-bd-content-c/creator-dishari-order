@@ -315,6 +315,7 @@
       .phone-ok{ color:#4ade80; font-weight:700; font-size:16.5px; margin:10px 0 0; }
       .phone-help{ color:var(--gold-soft); font-weight:700; font-size:15.5px; margin:10px 0 0; }
       .usa-note{ color:#f87171; font-weight:700; font-size:15.5px; margin:0 0 10px; line-height:1.7; }
+      .or-divider{ color:var(--gold-soft); font-weight:700; font-size:18px; text-align:center; margin:14px 0; }
       .card > .pay:first-child{ margin-top:0; }
 
       /* ---------- Halal note ---------- */
@@ -480,10 +481,16 @@
           <p class="phone-help" id="phoneHelp" hidden>বারবার ভুল হলে নিচের WhatsApp-এ যোগাযোগ করুন।</p>
         </div>
         <div class="field">
-          <label for="chLink">আপনার চ্যানেলের লিঙ্ক <span class="must-inline">অবশ্যই লাগবে</span></label>
+          <label for="ytLink">ইউটিউব চ্যানেল লিঙ্ক</label>
           <p class="usa-note">USA কনটেন্ট হলে USA IP দিয়ে চেক করা হবে।</p>
-          <input type="url" inputmode="url" id="chLink" placeholder="আপনার চ্যানেলের লিঙ্ক এখানে কপি করে পেস্ট করে দিন" autocomplete="off" />
-          <p class="link-warn" id="linkWarn" hidden>চ্যানেল লিঙ্ক দেওয়া হয়নি।</p>
+          <input type="url" inputmode="url" id="ytLink" placeholder="আপনার ইউটিউব চ্যানেলের লিঙ্ক এখানে কপি করে পেস্ট করে দিন" autocomplete="off" />
+          <p class="link-warn" id="ytWarn" hidden>ইউটিউব চ্যানেল লিঙ্ক দেওয়া হয়নি।</p>
+        </div>
+        <p class="or-divider">অথবা</p>
+        <div class="field">
+          <label for="fbLink">ফেসবুক পেজ অথবা ফেসবুক প্রোফাইল লিঙ্ক</label>
+          <input type="url" inputmode="url" id="fbLink" placeholder="আপনার ফেসবুক পেজ অথবা ফেসবুক প্রোফাইলের লিঙ্ক এখানে কপি করে পেস্ট করে দিন" autocomplete="off" />
+          <p class="link-warn" id="fbWarn" hidden>ফেসবুক পেজ অথবা ফেসবুক প্রোফাইল লিঙ্ক দেওয়া হয়নি।</p>
         </div>
       </div>
 
@@ -536,12 +543,14 @@
       (function(){
         var nameInput = document.getElementById("custName");
         var phoneInput = document.getElementById("custPhone");
-        var linkInput = document.getElementById("chLink");
+        var ytInput = document.getElementById("ytLink");
+        var fbInput = document.getElementById("fbLink");
         var nameWarn = document.getElementById("nameWarn");
         var phoneWarn = document.getElementById("phoneWarn");
         var phoneOk = document.getElementById("phoneOk");
         var phoneHelp = document.getElementById("phoneHelp");
-        var linkWarn = document.getElementById("linkWarn");
+        var ytWarn = document.getElementById("ytWarn");
+        var fbWarn = document.getElementById("fbWarn");
         var btn = document.getElementById("waBtn");
         var phoneFailCount = 0;
         function validPhone(raw){
@@ -567,12 +576,12 @@
           if(showErr){ phoneWarn.textContent = "সঠিক ফোন নম্বর দিন।"; phoneWarn.hidden = false; phoneInput.classList.add("field-error"); }
           return false;
         }
-        function checkLink(showErr){
-          var v = linkInput.value.trim();
-          if(!v){ linkWarn.hidden = true; linkInput.classList.remove("field-error"); return false; }
-          if(validLink(v)){ linkWarn.hidden = true; linkInput.classList.remove("field-error"); return true; }
-          if(showErr){ linkWarn.textContent = "লিঙ্ক পুরো ঠিক হয়নি।"; linkWarn.hidden = false; linkInput.classList.add("field-error"); }
-          return false;
+        function checkLink(input, warn, showErr){
+          var v = input.value.trim();
+          if(!v){ warn.hidden = true; input.classList.remove("field-error"); return "empty"; }
+          if(validLink(v)){ warn.hidden = true; input.classList.remove("field-error"); return "ok"; }
+          if(showErr){ warn.textContent = "লিঙ্ক পুরো ঠিক হয়নি।"; warn.hidden = false; input.classList.add("field-error"); }
+          return "bad";
         }
         nameInput.addEventListener("input", function(){
           if(nameInput.value.trim()){ nameWarn.hidden = true; nameInput.classList.remove("field-error"); }
@@ -581,12 +590,15 @@
           if(checkPhone(false)){ phoneFailCount = 0; phoneHelp.hidden = true; }
         });
         phoneInput.addEventListener("blur", function(){ checkPhone(true); });
-        linkInput.addEventListener("input", function(){ checkLink(false); });
-        linkInput.addEventListener("blur", function(){ checkLink(true); });
+        ytInput.addEventListener("input", function(){ checkLink(ytInput, ytWarn, false); });
+        ytInput.addEventListener("blur", function(){ checkLink(ytInput, ytWarn, true); });
+        fbInput.addEventListener("input", function(){ checkLink(fbInput, fbWarn, false); });
+        fbInput.addEventListener("blur", function(){ checkLink(fbInput, fbWarn, true); });
         btn.addEventListener("click", function(e){
           var name = nameInput.value.trim();
           var phone = phoneInput.value.trim();
-          var link = linkInput.value.trim();
+          var ytLink = ytInput.value.trim();
+          var fbLink = fbInput.value.trim();
           var ok = true;
           var firstBad = null;
           if(!name){
@@ -606,21 +618,26 @@
           } else {
             phoneFailCount = 0; phoneHelp.hidden = true;
           }
-          if(!link){
-            linkWarn.textContent = "চ্যানেল লিঙ্ক দেওয়া হয়নি।"; linkWarn.hidden = false;
-            linkInput.classList.add("field-error");
-            ok = false; if(!firstBad){ firstBad = linkInput; }
-          } else if(!checkLink(true)){
-            ok = false; if(!firstBad){ firstBad = linkInput; }
+          var ytState = checkLink(ytInput, ytWarn, true);
+          var fbState = checkLink(fbInput, fbWarn, true);
+          if(ytState === "empty" && fbState === "empty"){
+            ytWarn.textContent = "ইউটিউব চ্যানেল লিঙ্ক অথবা ফেসবুক পেজ অথবা ফেসবুক প্রোফাইল লিঙ্ক — একটা দিন।"; ytWarn.hidden = false;
+            ytInput.classList.add("field-error");
+            ok = false; if(!firstBad){ firstBad = ytInput; }
           } else {
-            linkWarn.hidden = true; linkInput.classList.remove("field-error");
+            if(ytState === "bad"){ ok = false; if(!firstBad){ firstBad = ytInput; } }
+            if(fbState === "bad"){ ok = false; if(!firstBad){ firstBad = fbInput; } }
+            if(ytState === "empty"){ ytWarn.hidden = true; ytInput.classList.remove("field-error"); }
+            if(fbState === "empty"){ fbWarn.hidden = true; fbInput.classList.remove("field-error"); }
           }
           if(!ok){
             e.preventDefault();
             if(firstBad){ firstBad.focus(); }
             return;
           }
-          var text = "আমি সেটআপ করে নিতে চাই। এটা আমার চ্যানেল লিঙ্ক। Payment করে screenshot পাঠাচ্ছি।\nনাম: " + name + "\nফোন: " + phone + "\nচ্যানেল লিঙ্ক: " + link;
+          var text = "আমি সেটআপ করে নিতে চাই। এটা আমার চ্যানেল লিঙ্ক। Payment করে screenshot পাঠাচ্ছি।\nনাম: " + name + "\nফোন: " + phone;
+          if(ytLink){ text += "\nইউটিউব চ্যানেল লিঙ্ক: " + ytLink; }
+          if(fbLink){ text += "\nফেসবুক পেজ অথবা ফেসবুক প্রোফাইল লিঙ্ক: " + fbLink; }
           btn.href = "https://wa.me/8801905838214?text=" + encodeURIComponent(text);
         });
       })();
